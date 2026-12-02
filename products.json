@@ -1,0 +1,58 @@
+[
+  {
+    "id": "p1",
+    "name": "Hydrating Serum",
+    "category": "Serum",
+    "image": "images/hydrating-serum.jpg",
+    "description": "Lightweight serum with hyaluronic acid for daily hydration."
+  },
+  {
+    "id": "p2",
+    "name": "Vitamin C Brightening Gel",
+    "category": "Treatment",
+    "image": "images/vitamin-c-gel.jpg",
+    "description": "Brightening gel to improve tone and reduce dullness."
+  },
+  {
+    "id": "p3",
+    "name": "Calming Cleanser",
+    "category": "Cleanser",
+    "image": "images/calming-cleanser.jpg",
+    "description": "Gentle daily cleanser for sensitive and reactive skin."
+  },
+  {
+    "id": "p4",
+    "name": "Barrier Repair Cream",
+    "category": "Moisturizer",
+    "image": "images/barrier-repair-cream.jpg",
+    "description": "Ceramide-rich cream to support skin barrier recovery."
+  },
+  {
+    "id": "p5",
+    "name": "Mineral SPF 50",
+    "category": "Sunscreen",
+    "image": "images/mineral-spf-50.jpg",
+    "description": "Broad-spectrum mineral sunscreen with no white cast finish."
+  },
+  {
+    "id": "p6",
+    "name": "Overnight Renewal Mask",
+    "category": "Mask",
+    "image": "images/overnight-renewal-mask.jpg",
+    "description": "Night mask with peptides and panthenol for smoother skin."
+  },
+  {
+    "id": "p7",
+    "name": "Niacinamide Toner",
+    "category": "Toner",
+    "image": "images/niacinamide-toner.jpg",
+    "description": "Balancing toner that refines texture and minimizes shine."
+  },
+  {
+    "id": "p8",
+    "name": "Eye Recovery Balm",
+    "category": "Eye Care",
+    "image": "images/eye-recovery-balm.jpg",
+    "description": "Rich balm to reduce puffiness and soften fine lines."
+  }
+]

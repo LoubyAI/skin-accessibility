@@ -1,0 +1,16 @@
+{
+  "name": "skin-a11y-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Playwright accessibility tests for Skin Project A and B",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:a": "set PROJECT_VARIANT=A&&set BASE_URL=http://127.0.0.1:4173&&playwright test",
+    "test:b": "set PROJECT_VARIANT=B&&set BASE_URL=http://127.0.0.1:4273&&playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1"
+  }
+}
