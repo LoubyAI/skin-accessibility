@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility</title>
+  <style>
+    :root {
+      --rose: #e19e97;
+      --lavender: #f4e8f6;
+      --footer: #533e3c;
+      --promo-text: #503936;
+      --text: #111111;
+      --ok: #0f7a3a;
+      --warn: #7a5a00;
+      --pending: #4b3b73;
+      --border: #c8bcbc;
+      --focus: #1b5cff;
+      --card: #ffffff;
+      --font-main: "Inter", Arial, sans-serif;
+      --page-max-width: 1050px;
+      --page-padding: 1rem;
+    }
+* { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      color: var(--text);
+      background: linear-gradient(180deg, #fff 0%, #fff8f8 40%, #fff 100%);
+      line-height: 1.55;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #fff;
+      border: 2px solid var(--focus);
+      padding: 0.6rem 0.9rem;
+      z-index: 20;
+    }
+
+    .skip-link:focus-visible {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    
+    
+    
+    .container {
+      max-width: var(--page-max-width);
+      margin-inline: auto;
+      padding-inline: var(--page-padding);
+    }
+
+    .report-header {
+      background: #fffaf8;
+      color: var(--promo-text);
+      border-bottom: 1px solid #dfd2cd;
+    }
+
+    .report-header-inner {
+      padding-block: 0.75rem;
+    }
+
+    .report-logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: italic 2.25rem/1 Georgia, serif;
+      letter-spacing: -0.06em;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+    h2 { margin-top: 0; }
+    h3 { margin-top: 0.2rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+    }
+
+    .hero {
+      background: var(--rose);
+      color: var(--promo-text);
+      border-color: #b9857f;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+    }
+
+    .ok { color: #09391d; background: #d7f0df; border-color: #9ad0ad; }
+    .warn { color: #5e4700; background: #fff2cc; border-color: #d8c173; }
+    .pending { color: #2f1e58; background: #ece5ff; border-color: #c7b8f3; }
+
+    .project-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      background: #fffaf8;
+    }
+
+    .project-card h3, .project-card h4 { margin: 0; font-size: 1.17em; }
+    .project-card p { margin: 0.5rem 0 1rem; }
+    .project-card a {
+      margin-top: auto;
+      color: var(--promo-text);
+      font-weight: 600;
+      text-underline-offset: 0.2em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      background: #fff;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    th, td {
+      border: 1px solid #cdbdbd;
+      padding: 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8f2f2;
+    }
+
+    details {
+      border: 1px solid #cdbcbc;
+      border-radius: 0.7rem;
+      background: #fff;
+      padding: 0.5rem 0.7rem;
+      margin: 0.55rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .links ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    footer {
+      background: var(--footer);
+      color: #fff;
+      padding: 1.2rem 1rem;
+      margin-top: 1.5rem;
+    }
+
+    a { color: #143fb8; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 0.35rem;
+    }
+  
+    .report-hero {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);
+      padding-block: 2rem;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .hero-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .hero-intro p {
+      margin: 0;
+    }
+
+    .hero-figure {
+      margin: 0;
+    }
+
+    .hero-figure img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      max-height: 440px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 0.9rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .hero-figure figcaption {
+      margin-top: 0.55rem;
+      color: var(--promo-text);
+      font-size: 0.95rem;
+    }
+
+    .report-main {
+      padding-block: 1.5rem;
+      display: grid;
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      align-items: start;
+      gap: 1rem 1.5rem;
+    }
+
+    .report-sidebar {
+      padding-block: 0.75rem;
+      border-block-start: 2px solid var(--promo-text);
+      color: var(--promo-text);
+    }
+
+    .report-sidebar strong { display: block; margin: 0 0 0.5rem 0.75rem; }
+    .report-tabs { display: flex; flex-direction: column; }
+    .report-tabs a {
+      color: inherit;
+      text-decoration: none;
+      padding: 0.55rem 0.75rem;
+      border-inline-start: 3px solid transparent;
+    }
+    .report-tabs a:hover { text-decoration: underline; }
+    .report-tabs a[aria-selected="true"] {
+      border-color: currentColor;
+      background: #f8eae6;
+      font-weight: 700;
+    }
+
+    .report-main > section {
+      grid-column: 2;
+      overflow-x: auto;
+    }
+
+    #results > h3 { margin-top: 1.25rem; margin-bottom: 0.35rem; }
+    .keyboard-steps { list-style: disc; margin-block: 0.65rem; padding-inline-start: 1.5rem; }
+    .keyboard-steps > li + li { margin-block-start: 0.45rem; }
+
+    @media (max-width: 48rem) {
+      .report-main { grid-template-columns: minmax(0, 1fr); }
+      .report-main > section { grid-column: 1; }
+      .report-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.35rem;
+      }
+      .report-tabs a {
+        flex: none;
+        border-inline-start: 0;
+        border-block-end: 3px solid transparent;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-figure img {
+        min-height: 220px;
+        max-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#report-main">Skip to report content</a>
+  <header class="report-header" id="page-top">
+    <div class="container report-header-inner">
+      <a class="report-logo" href="#page-top" aria-label="Skin report">Skin</a>
+    </div>
+  </header>
+
+  <section class="report-hero" aria-labelledby="report-hero-heading">
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-intro">
+          <h1 id="report-hero-heading">Accessibility</h1>
+          <p>This report is about accessible websites. An accessible website is one that people with disabilities can use, including people who have a hard time reading text or who use a keyboard instead of a mouse.</p>
+          <p>We compare two versions of the same skincare website. Website A was built without accessibility and website B was built with accessibility.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="../b/images/hero-lady.png" alt="Skincare hero photo showing a woman with Skin products" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <main id="report-main" class="container report-main">
+    <nav class="report-sidebar" aria-labelledby="contents-label">
+      <strong id="contents-label">Report sections</strong>
+      <div class="report-tabs">
+        <a href="#browser-experiment">Accessibility Comparison</a>
+        <a href="#results">What Passed and Failed?</a>
+        <a href="#ai-experiment">Can AI Use the Website?</a>
+        <a href="#manual">Testing It Myself</a>
+        <a href="#new-test">What the Tests Missed</a>
+        <a href="#skill">Instructions I Gave AI</a>
+        <a href="#mistakes">What AI Got Wrong</a>
+      </div>
+    </nav>
+    <section class="card" id="browser-experiment" aria-labelledby="browser-heading">
+      <h2 id="browser-heading">Accessibility Comparison</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Project A</h3>
+          <p><strong>Without accessibility.</strong> The promotion text above the header is hard to read against the pink background, especially for people with low vision.</p>
+          <a href="../a/index.html" target="_blank" rel="noopener">View Project A (opens in a new tab)</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Project B</h3>
+          <p><strong>With accessibility.</strong> The promotion text above the header is darker, making the same message easier to read.</p>
+          <a href="../b/index.html" target="_blank" rel="noopener">View Project B (opens in a new tab)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">What Passed and Failed?</h2>
+      <h3 id="keyboard-test">What Did We Test on Websites A and B?</h3>
+      <ol>
+        <li>
+          <strong>Use the website with a keyboard.</strong> We used a program called Playwright on both websites to test them.
+          <ul class="keyboard-steps">
+            <li>When you click on “Search &amp; Results” in the header menu beside the Skin logo, the page takes you to the section just below the header. The search bar is under the “Search and Results” heading, above the product cards.</li>
+            <li>Playwright entered “serum” in the search bar.</li>
+            <li>With the product’s “View details” button selected, Playwright pressed the Enter key on the keyboard and checked that a window opened with more information about the product.</li>
+            <li>It pressed Escape and checked that the window closed.</li>
+            <li>Back in the results, it pressed the heart-shaped Save button.</li>
+            <li>It then filled in the “Sign-up Form” section and pressed “Sign up”.</li>
+          </ul>
+          <p>Playwright went straight to each field or button, without checking whether the product was saved or the sign-up succeeded.</p>
+        </li>
+        <li><strong>See where you’re typing.</strong> In “Search and Results”, Playwright selected the search bar and checked for an outline or shadow showing where typed words would go.</li>
+        <li><strong>Open product details.</strong> In “Search and Results”, Playwright clicked a product’s “View details” button. It checked that when the window opened, the keyboard was ready to use something inside it, such as the “Close” button.</li>
+        <li><strong>Keep your place.</strong> Inside the product details window, Playwright clicked “Close”. It checked that the same product’s “View details” button in “Search and Results” was selected again.</li>
+        <li><strong>Check the whole home page.</strong> A program called axe checked the page for problems. On both websites, it found that the shipping and discount messages above the “Skin” heading were hard to read against the pink background.</li>
+      </ol>
+
+      <h3>What did we test later on Website B?</h3>
+      <ul>
+        <li><strong>The whole home page.</strong> Playwright checked that there was one main title and that the headings below it followed in order. It also looked for the header and menu at the top, the main content, and the footer at the bottom.</li>
+        <li><strong>Save buttons in “Search and Results”.</strong> Playwright looked for heart buttons with names like “Save Hydrating Serum”. A screen reader can say that name aloud. Playwright also measured each button it found. The area you can tap had to be at least 24 pixels wide and 24 pixels tall.</li>
+      </ul>
+
+      <h3>How many tests passed?</h3>
+      <p>We started with the same five tests on each website. After that, we kept Website A as it was and continued testing Website B.</p>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>Website A</h4>
+          <p><span class="badge warn">4 passed, 1 failed</span></p>
+          <p>The test that failed found that the promotion text above the header was hard to read against the pink background.</p>
+        </div>
+        <div class="project-card">
+          <h4>Website B before the text change</h4>
+          <p><span class="badge warn">4 passed, 1 failed</span></p>
+          <p>Even with extra instructions for the AI, Website B had the same problem as Website A. The promotion text was hard to read.</p>
+        </div>
+        <div class="project-card">
+          <h4>Website B after we darkened the text</h4>
+          <p><span class="badge ok">5 out of 5 passed</span></p>
+          <p>We ran the same five tests again. This time, the darker text was easy enough to read against the pink background, so the last test passed too.</p>
+        </div>
+        <div class="project-card">
+          <h4>Website B after we added two tests</h4>
+          <p><span class="badge ok">7 out of 7 passed</span></p>
+          <p>We added one test for the page headings and layout, and one for the heart-shaped Save buttons. Website B passed the original five tests and both new ones.</p>
+        </div>
+      </div>
+
+    </section>
+    <section class="card" id="ai-experiment" aria-labelledby="ai-heading">
+      <h2 id="ai-heading">Can AI Use the Website?</h2>
+      <p>Yes. We asked the AI to find a skincare product, read about it, save it and sign up. It did this on Website B and then on a copy where we changed the heart button.</p>
+      <h3>First try on Website B</h3>
+      <p>In the search bar below the header, the AI entered “serum”. One product appeared. The AI opened “View details” to read about Hydrating Serum. Back at the product, it found a heart button with a name it could read: “Save Hydrating Serum”. It clicked the button and the heart filled in to show the product was saved.</p>
+      <h3>Second try on a copy of Website B</h3>
+      <p>We kept the heart in the same place but removed its button name and made it a plain part of the page (called a <code>div</code>). This time, when the AI looked for “Save Hydrating Serum”, it found no button by that name. It could still click the heart it saw beside the product. The heart filled in again.</p>
+      <p>On both tries, pressing the Escape key left the product window open. Clicking “Close” worked. The AI also filled in the sign-up form farther down the page and saw a message saying it had signed up successfully.</p>
+      <a href="./ai-browser-experiment.md">Read the detailed notes from both tries</a>
+    </section>
+
+    <section class="card" id="manual" aria-labelledby="manual-heading">
+      <h2 id="manual-heading">Testing It Myself</h2>
+      <p>Testing it myself means I use Website B and write down what happens. This helps me spot things the computer checks might miss, like a button that’s hard to find or a label that’s confusing when read aloud.</p>
+      <p>The task is to enter “serum” in the search bar, open and close the details for Hydrating Serum, save it using the heart button, and complete the sign-up form.</p>
+      <table>
+        <caption>Three ways to try the task</caption>
+        <thead>
+          <tr>
+            <th scope="col">How I’ll use the website</th>
+            <th scope="col">What I’ll check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Use only the keyboard</td>
+            <td>Can I see which button is selected as I press Tab? After I press Escape to close the product window, am I back on “View details” for the same product?</td>
+          </tr>
+          <tr>
+            <td>Listen with a screen reader, a program that reads the page aloud</td>
+            <td>What do I hear when the search results change? When I reach the heart beside the product, can I tell from its spoken name what it does?</td>
+          </tr>
+          <tr>
+            <td>Set the browser zoom to 200% so everything looks twice as big</td>
+            <td>Can I still read the product name, reach “Close” in the product window, and see every field and button in the sign-up form?</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>What I noticed.</strong> I could select “View details”. The coloured backgrounds made the buttons easier for me to see. At 200% zoom, I could see part of the page and still read the product name.</p>
+      <p><strong>What the screen reader should say.</strong> After I search for “serum”, the page asks the screen reader to say “1 product found”. The heart is named “Save Hydrating Serum”. It should sound something like “Save Hydrating Serum, toggle button, not pressed”. After I press Space to save it, its state changes to “pressed”. These are the labels the browser provides. I haven’t listened to the screen reader myself yet.</p>
+    </section>
+
+    <section class="card" id="new-test" aria-labelledby="new-test-heading">
+      <h2 id="new-test-heading">What the Tests Missed</h2>
+      <p>Under the Hydrating Serum picture, the heart icon (♡) is the Save button. Click it to save the product. The first tests pressed the button but didn’t check how big it was.</p>
+      <p>We also tried changing the heart on a copy of Website B. It looked the same, and the AI could still click it. But when the AI looked for a button named “Save Hydrating Serum”, it couldn’t find one.</p>
+      <h3>What did we check next?</h3>
+      <ul>
+        <li><strong>The heart buttons.</strong> Playwright looked for Save buttons with names a screen reader can read aloud, such as “Save Hydrating Serum”. It measured each button it found. The part you can tap had to be at least 24 pixels wide and 24 pixels tall.</li>
+        <li><strong>The page layout.</strong> Playwright checked that the page had one main title and that headings went in order from title to section to subsection. It also checked for a header, a menu, a main area and a footer. People using a screen reader can use these to find their way around the page.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="skill" aria-labelledby="skill-heading">
+      <h2 id="skill-heading">Instructions I Gave AI</h2>
+      <p>I gave the AI a short list of instructions for building Website B. This list is called a skill. One rule explains what should happen when someone uses a keyboard to open and close a product window.</p>
+      <blockquote>
+        Dialogs must move focus inside, support Escape and restore focus when closed.
+      </blockquote>
+      <p>Here, “dialog” means the product window. “Focus” means the place on the page where your next key press goes. Try it on Website B. Open “View details” for Hydrating Serum. The “Close” button inside the window is now selected. Press Escape to close the window. You’re back on “View details” for the same product, so you can carry on where you left off.</p>
+    </section>
+
+    <section class="card" id="mistakes" aria-labelledby="mistakes-heading">
+      <h2 id="mistakes-heading">What AI Got Wrong</h2>
+      <ul>
+        <li><strong>The promotion text above the header was hard to read.</strong> On both websites, the text about shipping and discounts was too light against the pink background. We made the text darker on Website B and checked again. It passed.</li>
+        <li><strong>The first tests missed something about the Save button.</strong> They pressed the heart under the product picture but never measured it. We added a check that looks for a button with a name like “Save Hydrating Serum” and measures how much room you have to tap it.</li>
+        <li><strong>The product window stayed open.</strong> When the AI tried the Escape key on Website B and on the test copy, the window showing the product details stayed open. The AI clicked “Close” in the window, and that worked both times.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="learning" aria-labelledby="learning-heading">
+      <h2 id="learning-heading">What I Learned</h2>
+      <ul>
+        <li>WCAG is the short name for guidelines about making websites accessible. One guideline is about how clearly text stands out against its background. On Website B, we darkened the shipping and discount messages to make them easier to read.</li>
+        <li>A program can check the text colour. To find out whether I can open a product and get back to it, I need to try the steps with a keyboard.</li>
+        <li>A heart icon tells me what a button looks like. Giving it the name “Save Hydrating Serum” lets someone using a screen reader hear what pressing it will do.</li>
+        <li>Writing down what should happen gives me something to check. Trying the site myself can reveal problems the computer checks missed.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Skin accessibility report &mdash; built from recorded assignment evidence only.</p>
+  </footer>
+  <script>
+    const tabList = document.querySelector(".report-tabs");
+    const tabs = Array.from(tabList.querySelectorAll("a"));
+    const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    const narrowLayout = window.matchMedia("(max-width: 48rem)");
+
+    function selectTab(index) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+    }
+
+    function syncLocation() {
+      const target = document.getElementById(location.hash.slice(1));
+      const index = panels.findIndex(panel => panel.contains(target));
+      selectTab(Math.max(index, 0));
+      if (index >= 0 && target !== panels[index]) target.scrollIntoView();
+    }
+
+    function syncOrientation() {
+      tabList.setAttribute("aria-orientation", narrowLayout.matches ? "horizontal" : "vertical");
+    }
+
+    tabList.setAttribute("role", "tablist");
+    tabList.setAttribute("aria-labelledby", "contents-label");
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      tab.id = "tab-" + panel.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
+        selectTab(index);
+      });
+    });
+
+    tabList.addEventListener("keydown", event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      const next = narrowLayout.matches ? "ArrowRight" : "ArrowDown";
+      const previous = narrowLayout.matches ? "ArrowLeft" : "ArrowUp";
+      let destination;
+      if (event.key === next) destination = (index + 1) % tabs.length;
+      else if (event.key === previous) destination = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === "Home") destination = 0;
+      else if (event.key === "End") destination = tabs.length - 1;
+      else if (event.key === " ") destination = index;
+      else return;
+      event.preventDefault();
+      tabs[destination].focus();
+      tabs[destination].click();
+    });
+
+    syncOrientation();
+    syncLocation();
+    narrowLayout.addEventListener("change", syncOrientation);
+    window.addEventListener("hashchange", syncLocation);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

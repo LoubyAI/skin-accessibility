@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin - Project B</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <p>Free shipping on orders over 100 GBP</p>
+        <p>Get 10% off your first order - Code: WELCOME10</p>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container header-main-inner">
+        <h1 class="brand">Skin</h1>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#search-results">Search &amp; Results</a></li>
+            <li><a href="#product-details">Product Details</a></li>
+            <li><a href="#signup">Sign-up Form</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="search-results" class="panel section-search" aria-labelledby="search-results-heading">
+      <h2 id="search-results-heading">Search and Results</h2>
+
+      <div class="search-row">
+        <label for="search">Search</label>
+        <input id="search" name="search" aria-label="Search" type="text" autocomplete="off" />
+      </div>
+
+      <p id="result-count" aria-live="polite" class="result-count">0 products</p>
+
+      <div id="product-list" class="product-grid" aria-label="Product results"></div>
+    </section>
+
+    <section id="product-details" class="panel" aria-labelledby="product-details-heading">
+      <h2 id="product-details-heading">Product Details</h2>
+      <p>Use a product's <strong>View details</strong> button to open more information.</p>
+    </section>
+
+    <section id="signup" class="panel section-signup" aria-labelledby="signup-heading">
+      <h2 id="signup-heading">Sign-up Form</h2>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" />
+          <p id="name-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" />
+          <p id="email-error" class="error" role="alert"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Skin type</legend>
+          <div class="option-row">
+            <label><input type="radio" name="skinType" value="dry" /> Dry</label>
+            <label><input type="radio" name="skinType" value="combination" /> Combination</label>
+            <label><input type="radio" name="skinType" value="oily" /> Oily</label>
+          </div>
+          <p id="skinType-error" class="error" role="alert"></p>
+        </fieldset>
+
+        <div class="field consent-row">
+          <label><input id="consent" type="checkbox" /> I agree to receive skincare tips and offers.</label>
+          <p id="consent-error" class="error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="primary-btn">Sign up</button>
+      </form>
+
+      <p id="form-success" class="success" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Skin</p>
+    <p>&copy; 2026</p>
+  </footer>
+
+  <dialog id="product-dialog" aria-labelledby="dialog-title">
+    <article>
+      <h3 id="dialog-title">Product details</h3>
+      <img id="dialog-image" src="" alt="" />
+      <p id="dialog-description"></p>
+      <button id="dialog-close" type="button">Close</button>
+    </article>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

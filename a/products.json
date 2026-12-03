@@ -1,0 +1,66 @@
+[
+  {
+    "id": "p1",
+    "name": "Hydrating Serum",
+    "category": "Serum",
+    "image": "images/product-placeholder.svg",
+    "alt": "Hydrating Serum bottle",
+    "description": "Lightweight serum with hyaluronic acid for daily hydration."
+  },
+  {
+    "id": "p2",
+    "name": "Vitamin C Brightening Gel",
+    "category": "Treatment",
+    "image": "images/product-placeholder.svg",
+    "alt": "Vitamin C Brightening Gel tube",
+    "description": "Brightening gel to improve tone and reduce dullness."
+  },
+  {
+    "id": "p3",
+    "name": "Calming Cleanser",
+    "category": "Cleanser",
+    "image": "images/product-placeholder.svg",
+    "alt": "Calming Cleanser bottle",
+    "description": "Gentle daily cleanser for sensitive and reactive skin."
+  },
+  {
+    "id": "p4",
+    "name": "Barrier Repair Cream",
+    "category": "Moisturizer",
+    "image": "images/product-placeholder.svg",
+    "alt": "Barrier Repair Cream jar",
+    "description": "Ceramide-rich cream to support skin barrier recovery."
+  },
+  {
+    "id": "p5",
+    "name": "Mineral SPF 50",
+    "category": "Sunscreen",
+    "image": "images/product-placeholder.svg",
+    "alt": "Mineral SPF 50 sunscreen bottle",
+    "description": "Broad-spectrum mineral sunscreen with no white cast finish."
+  },
+  {
+    "id": "p6",
+    "name": "Overnight Renewal Mask",
+    "category": "Mask",
+    "image": "images/product-placeholder.svg",
+    "alt": "Overnight Renewal Mask jar",
+    "description": "Night mask with peptides and panthenol for smoother skin."
+  },
+  {
+    "id": "p7",
+    "name": "Niacinamide Toner",
+    "category": "Toner",
+    "image": "images/product-placeholder.svg",
+    "alt": "Niacinamide Toner bottle",
+    "description": "Balancing toner that refines texture and minimizes shine."
+  },
+  {
+    "id": "p8",
+    "name": "Eye Recovery Balm",
+    "category": "Eye Care",
+    "image": "images/product-placeholder.svg",
+    "alt": "Eye Recovery Balm tube",
+    "description": "Rich balm to reduce puffiness and soften fine lines."
+  }
+]

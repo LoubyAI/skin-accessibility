@@ -161,6 +161,60 @@ test.describe(`Skin accessibility checks (${projectVariant})`, () => {
     ).toBeTruthy();
   });
 
+  test('page keeps semantic structure with one h1, ordered headings, and landmarks', async ({ page }) => {
+    await gotoHome(page);
+
+    const h1Count = await page.locator('h1').count();
+    expect(h1Count, 'Page should contain exactly one h1 heading').toBe(1);
+
+    const headingLevels = await page
+      .locator('h1, h2, h3, h4, h5, h6')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => Number(node.tagName.replace('H', '')))
+      );
+
+    for (let index = 1; index < headingLevels.length; index += 1) {
+      const previousLevel = headingLevels[index - 1];
+      const currentLevel = headingLevels[index];
+      expect(
+        currentLevel - previousLevel,
+        `Heading levels should not skip. Found h${previousLevel} followed by h${currentLevel}.`
+      ).toBeLessThanOrEqual(1);
+    }
+
+    await expect(page.locator('header').first()).toBeVisible();
+    await expect(page.locator('nav').first()).toBeVisible();
+    await expect(page.locator('main').first()).toBeVisible();
+    await expect(page.locator('footer').first()).toBeVisible();
+  });
+
+  test('save controls are native buttons with clear names and minimum target size', async ({ page }) => {
+    await gotoHome(page);
+
+    const saveButtons = page.locator(selectors.saveButton);
+    await expect(saveButtons.first()).toBeVisible();
+
+    const saveCount = await saveButtons.count();
+    expect(saveCount, 'At least one save control should be available').toBeGreaterThan(0);
+
+    for (let index = 0; index < saveCount; index += 1) {
+      const button = saveButtons.nth(index);
+
+      const tagName = await button.evaluate((element) => element.tagName.toLowerCase());
+      expect(tagName, 'Save control should use a native button element').toBe('button');
+
+      const accessibleName = (await button.getAttribute('aria-label')) ?? '';
+      expect(
+        accessibleName.trim().length,
+        'Save control should have a non-empty accessible name'
+      ).toBeGreaterThan(0);
+
+      const box = await button.boundingBox();
+      expect(box, 'Save control should have a measurable target size').not.toBeNull();
+      expect(box!.width, 'Save control width should be at least 24px').toBeGreaterThanOrEqual(24);
+      expect(box!.height, 'Save control height should be at least 24px').toBeGreaterThanOrEqual(24);
+    }
+  });
   test('axe scan has no serious or critical violations', async ({ page }) => {
     await gotoHome(page);
 
@@ -180,3 +234,4 @@ test.describe(`Skin accessibility checks (${projectVariant})`, () => {
     ).toHaveLength(0);
   });
 });
+

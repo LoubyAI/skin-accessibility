@@ -1,0 +1,49 @@
+﻿name: Project B Accessibility Tests
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  test-project-b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Install Playwright browser
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run accessibility tests against Project B
+        env:
+          PROJECT_VARIANT: B
+          BASE_URL: http://127.0.0.1:4273
+        run: |
+          python3 -m http.server 4273 --bind 127.0.0.1 --directory b &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          cd tests
+          npx playwright test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-project-b
+          path: tests/playwright-report/
+          if-no-files-found: ignore

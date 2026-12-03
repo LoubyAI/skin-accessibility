@@ -1,18 +1,60 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skin - Accessibility Assignment</title>
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      margin: 0;
+      line-height: 1.5;
+      background: #f7f7f7;
+      color: #1d1d1d;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 { margin-top: 0; }
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    a { color: #0b57d0; }
+    a:focus-visible {
+      outline: 3px solid #1b5cff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    ul { padding-left: 1.1rem; }
+  </style>
 </head>
 <body>
-  <h1>Skin</h1>
-  <p>This repository contains setup files for the Skin accessibility assignment.</p>
-  <ul>
-    <li>Project A (without accessibility skill): <code>/a</code></li>
-    <li>Project B (with accessibility skill): <code>/b</code></li>
-    <li>Shared instructions: <code>prompt.md</code></li>
-    <li>Accessibility decisions: <code>spec.md</code></li>
-  </ul>
+  <main>
+    <h1>Skin Accessibility Assignment</h1>
+    <p>Try two versions of the Skin website, then read the report to see what was easier or harder to use.</p>
+
+    <section class="card" aria-labelledby="project-links-heading">
+      <h2 id="project-links-heading">Try the two websites</h2>
+      <ul>
+        <li><a href="./a/index.html" target="_blank" rel="noopener">Open Website A (opens in a new tab)</a> — built without extra instructions for the AI.</li>
+        <li><a href="./b/index.html" target="_blank" rel="noopener">Open Website B (opens in a new tab)</a> — built with extra instructions about making the site easier to use.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="report-links-heading">
+      <h2 id="report-links-heading">Accessibility Report</h2>
+      <ul>
+        <li><a href="./report/accessibility-report.html">Read the accessibility report</a></li>
+        <li><a href="./report/project-b-results.md">Detailed test results for Website B</a></li>
+        <li><a href="./report/ai-browser-experiment.md">Detailed notes on how the AI used Website B</a></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
